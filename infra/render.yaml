@@ -80,7 +80,6 @@ services:
   - type: cron
     name: la-rifita-cron-release
     runtime: docker
-    plan: free
     repo: https://github.com/jpastucon/La-Rifita.git
     dockerfilePath: infra/docker/Dockerfile.worker
     dockerContext: .
