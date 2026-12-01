@@ -35,7 +35,7 @@ El MVP cubre las modalidades A, B y C, el portal web, la API, el sorteo verifica
 
 - [x] Estructura del repositorio, CLAUDE.md, AGENTS.md, README, LICENSE, CODEOWNERS
 - [x] Plan inicial con ADR e hitos (este documento)
-- [ ] ADR individuales escritos
+- [x] ADR individuales escritos (ADR-0001 a ADR-0007)
 - [ ] Desarrollo local: `compose.yaml`, Dockerfiles multietapa con caché de Rust
 - [ ] CI/CD: GitHub Actions (formato, clippy, pruebas, cargo-audit, cargo-deny)
 - [ ] Versionamiento: Conventional Commits, release-please configurado
