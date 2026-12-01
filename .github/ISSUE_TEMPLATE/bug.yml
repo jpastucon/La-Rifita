@@ -1,0 +1,52 @@
+name: Reporte de error
+description: Reporta un error en la plataforma
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar este error. Completa los campos para que podamos reproducirlo.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del error
+      description: Qué pasó y qué esperabas que pasara
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      description: Lista numerada de pasos
+      placeholder: |
+        1. Ir a '...'
+        2. Hacer clic en '...'
+        3. Ver el error
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Componente
+      options:
+        - Portal web
+        - API
+        - Motor de sorteo
+        - Worker
+        - App Android
+        - Documentación
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Entorno
+      description: Navegador, sistema operativo, versión de la app
+      placeholder: "Chrome 120, macOS 14.1"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs o capturas
+      description: Pega logs relevantes o adjunta capturas de pantalla

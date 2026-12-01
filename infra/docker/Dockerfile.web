@@ -1,0 +1,22 @@
+# Dockerfile para el portal web (Next.js) — solo para desarrollo local
+# En producción, Vercel construye y sirve la app directamente
+
+FROM node:20-alpine AS deps
+WORKDIR /app
+COPY apps/web/package*.json ./
+RUN npm ci
+
+FROM deps AS build
+COPY apps/web/ .
+RUN npm run build
+
+FROM node:20-alpine AS runtime
+WORKDIR /app
+COPY --from=build /app/.next .next
+COPY --from=build /app/public public
+COPY --from=build /app/package*.json ./
+COPY --from=build /app/node_modules node_modules
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
