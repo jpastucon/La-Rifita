@@ -1,6 +1,19 @@
+---
+name: propuesta
+description: Propuesta completa de La Rifita. Fuente de verdad del proyecto. Leer antes de cualquier decisión.
+tipo: spec
+estado: aprobado
+autor: humano
+para: claude-code, claude-design
+fecha: 2026-12-01
+---
+
+> Última sincronización con el documento fuente (Claude Docs): 2026-12-01.
+> Documento fuente: https://claude.ai/artifact/CX2iTnWfTZiUJCLhe2N5yh
+
 # La Rifita: propuesta open source de rifas solidarias para personas naturales
 
-Nov 29, 2026 · @Jp
+Nov 29, 2026
 
 ## Resumen
 
@@ -489,3 +502,128 @@ Próximos pasos:
 - [Emol: indicaciones sobre apuestas en línea, noviembre 2026](https://www.emol.com/noticias/Economia/2026/11/10/1216682/casinos-online-prohibicion-indicaciones-senado.html)
 - [BCN: Ley 21.719](https://www.bcn.cl/balance-legislativo/detalle/ficha_LEY_21719_2024-12-13) y [Garrigues: proyecto de postergación](https://www.garrigues.com/es_ES/noticia/chile-redefine-marco-privacidad-ciberseguridad-nuevas-reglas-cumplimiento-cambios.md)
 - [RallyUp: plataformas de rifas para organizaciones](https://rallyup.com/blog/online-raffle-platforms/) y [Zeffy](https://www.zeffy.com/blog/online-raffle-app-websites)
+
+---
+
+## Anexo: Estructura del repositorio y prompts para agentes
+
+Dos agentes trabajan sobre el mismo repositorio y se coordinan solo por archivos Markdown en `docs/04-coordinacion/`: Claude Code mantiene código, infraestructura, documentación y versiones; Claude Design define la estructura UI/UX. La propuesta de arriba es la fuente de verdad.
+
+### Estructura del repositorio
+
+```
+la-rifita/
+├── CLAUDE.md                    reglas para Claude Code
+├── AGENTS.md                    protocolo común entre agentes
+├── README.md
+├── docs/
+│   ├── 00-spec/propuesta.md     copia de la propuesta (fuente de verdad)
+│   ├── 01-arquitectura/
+│   │   ├── adr/                 ADR-0001-stack.md, ADR-0002-sorteo.md, ...
+│   │   └── infraestructura.md
+│   ├── 02-api/openapi.yaml
+│   ├── 03-diseno/
+│   │   ├── brief.md
+│   │   ├── marca/               logo, íconos, paleta, tipografía, manual
+│   │   ├── maquetas/            grilla y plantillas por dispositivo
+│   │   ├── mapa-del-sitio.md
+│   │   ├── flujos/              un archivo por flujo
+│   │   ├── pantallas/           un archivo por pantalla
+│   │   ├── componentes.md
+│   │   └── tokens.json
+│   ├── 04-coordinacion/
+│   │   ├── TABLERO.md           estado de cada entrega entre agentes
+│   │   ├── decisiones-pendientes.md
+│   │   ├── diseno-a-codigo/     AAAA-MM-DD-tema.md
+│   │   └── codigo-a-diseno/     AAAA-MM-DD-tema.md
+│   └── 05-cambios/CHANGELOG.md
+├── crates/
+│   ├── dominio/                 reglas de modalidades, límites y permisos
+│   ├── sorteo/                  algoritmo verificable (WASM y UniFFI)
+│   ├── api/                     Axum
+│   └── worker/                  tareas programadas
+├── apps/
+│   ├── web/                     Next.js para Vercel
+│   └── android/                 Kotlin y Compose (versión 2)
+├── infra/
+│   ├── docker/                  Dockerfiles multietapa
+│   ├── compose.yaml             desarrollo local
+│   └── render.yaml              Blueprint de Render
+└── .github/workflows/
+```
+
+### Formato común de los archivos de coordinación
+
+Todo archivo en `docs/` empieza con un encabezado YAML (`name`, `description`, `tipo`, `estado`, `autor`, `para`, `fecha`, `relacionado`) y cierra con "Preguntas abiertas" y "Criterios de aceptación". Un agente nunca edita un archivo de entrega del otro: responde con un archivo nuevo que lo enlaza y actualiza su fila en TABLERO.md.
+
+Los prompts completos de ambos agentes están en el documento fuente (Claude Docs, pestaña "Prompts para agentes").
+
+---
+
+## Anexo: Revisión de cumplimiento
+
+**Resultado: proceder con condiciones.** El diseño ya cubre pagos, cripto, límites de compra, roles y sorteo. Faltan cuatro definiciones antes de programar: quién opera legalmente la plataforma, si la Ley 20.851 admite venta en línea, una opinión legal sobre las modalidades C y D, y el cumplimiento de la Ley 21.719, que rige desde el 1 de diciembre de 2026.
+
+Esta revisión apoya el trabajo legal, pero no es asesoría legal. Debe validarla un abogado habilitado en Chile.
+
+### Normas aplicables
+
+| Norma | Cómo aplica | Qué exige |
+|-------|------------|-----------|
+| Código Penal, arts. 276 a 279, y Ley 19.995 | Las rifas fuera de una habilitación legal pueden ser juego de azar no autorizado | Mantener cada rifa dentro de una excepción legal o con riesgo informado |
+| [Ley 20.851](https://www.bcn.cl/leychile/navegar?idNorma=1078862) | Excepción para rifas benéficas de organizaciones sin fines de lucro (modalidad A) | Organización habilitada, bienes muebles, ámbito local, actividad no habitual, aviso escrito al municipio |
+| Ley 19.496 (consumidor) | Bases de cada sorteo | Informar premios y plazos y difundir los resultados |
+| [Ley 21.719](https://www.bcn.cl/leychile/navegar?idLey=21719) (datos personales) | Cuentas, compradores, organizadores, avatares | Base de licitud, información al titular, derechos, seguridad, aviso de vulneraciones, reglas de transferencia internacional |
+| Ley 20.950 y Ley 21.521 (Fintec) | Billetera y criptomonedas | No aplican mientras la plataforma no custodie fondos ni criptoactivos |
+| Proyecto de ley de apuestas en línea | Riesgo de que el portal se asimile a una plataforma de apuestas | Seguir su tramitación antes del lanzamiento |
+| Ley 20.500 y Código Civil, Título XXXIII del Libro I | Forma legal del operador | Constituir una asociación o fundación sin fines de lucro |
+
+### Requisitos y estado
+
+| # | Requisito | Estado | Acción |
+|---|-----------|--------|--------|
+| 1 | Persona jurídica que opere el portal | Pendiente | Constituir una asociación o fundación sin fines de lucro |
+| 2 | Venta en línea en la modalidad A | Por definir | Pedir opinión legal sobre la Ley 20.851 |
+| 3 | Opinión legal sobre la modalidad C | Pendiente | Confirmar que un sorteo gratuito con donación separada queda fuera del juego de azar |
+| 4 | Opinión legal sobre la modalidad D | Pendiente | Lanzar sin la modalidad D y activarla solo con una opinión favorable |
+| 5 | Sin custodia de dinero ni de criptoactivos | Cumplido | Mantener la billetera apagada |
+| 6 | Bases con premios, plazos y resultados | Cumplido | Redactar la plantilla de bases con un abogado |
+| 7 | Consentimiento e información al titular de los datos | Pendiente | Política de privacidad en dos capas, consentimiento separado por finalidad |
+| 8 | Registro de actividades de tratamiento | Pendiente | Documentar qué datos se tratan, para qué y por cuánto tiempo |
+| 9 | Transferencia internacional de datos | Pendiente | Firmar DPA con Render y Vercel e informarlo en la política de privacidad |
+| 10 | Aviso de vulneraciones de seguridad | Pendiente | Protocolo para avisar a la Agencia en 72 horas |
+| 11 | Delegado de protección de datos | Por definir | Voluntario; se recomienda nombrar uno |
+| 12 | Participación solo de mayores de 18 años | Cumplido | Declaración obligatoria |
+| 13 | Términos de uso y moderación | Pendiente | Reglas de publicación, denuncia y retiro |
+| 14 | Tratamiento tributario | Por definir | Revisar con un contador |
+| 15 | Marca y dominio | Pendiente | Subdominios de Vercel y Render por ahora; inscribir rifita.cl al lanzar |
+| 16 | Políticas de Google Play y App Store | Cumplido | Apps sin venta de boletos |
+| 17 | Inicio de sesión con Google y segundo factor | Pendiente | Configurar pantalla de consentimiento de Google |
+
+### Riesgos
+
+| Riesgo | Gravedad | Mitigación |
+|--------|----------|------------|
+| Rifa directa (D) tratada como lotería no autorizada | Alta | No incluirla en el lanzamiento; activarla solo con opinión legal |
+| Venta en línea fuera de la excepción de la Ley 20.851 | Alta | Opinión legal previa; venta restringida a la comuna mientras tanto |
+| Portal asimilado a plataforma de apuestas | Alta | Sin saldo, sin cripto, sin rifas D listadas, sin publicidad pagada |
+| Modalidad C vista como rifa pagada disfrazada | Media | Paridad entre inscripción gratuita y donación, prueba automatizada |
+| Infracción gravísima de la Ley 21.719 (hasta 20.000 UTM) | Media | Programa de cumplimiento y acuerdos con proveedores |
+| Fraude de organizadores | Media | Moderación previa, verificación de identidad, actas de entrega |
+| Sin persona jurídica | Media | Constituir la organización antes de abrir el portal |
+
+### Acciones recomendadas
+
+1. Constituir la asociación o fundación operadora.
+2. Pedir opinión legal sobre venta en línea bajo la Ley 20.851, modalidad C y modalidad D.
+3. Preparar política de privacidad, registro de actividades, protocolo de vulneraciones y acuerdos con Render y Vercel.
+4. Redactar los términos de uso y la plantilla de bases con el abogado.
+5. Hacer un piloto de modalidad A con una junta de vecinos y la Dideco de esa comuna.
+
+### Fuentes de la revisión de cumplimiento
+
+- [Ley 20.851, BCN](https://www.bcn.cl/leychile/navegar?idNorma=1078862)
+- [Ley 21.719, BCN](https://www.bcn.cl/leychile/navegar?idLey=21719)
+- [Globalsuite: resumen de la Ley 21.719](https://www.globalsuitesolutions.com/es/claves-proyecto-ley-organica-proteccion-de-datos-personales-chile/)
+- [KPMG: guía de consentimiento](https://assets.kpmg.com/content/dam/kpmg/cl/pdf/2025/10/kpmg-guia-practica-consentimiento.pdf)
+- [Diario Constitucional: regulación de apuestas en línea](https://diarioconstitucional.cl/wp-content/uploads/2023/08/14838-03-2.pdf)

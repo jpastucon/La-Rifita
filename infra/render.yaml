@@ -1,0 +1,93 @@
+# Blueprint de Render para La Rifita
+# Documentación: https://docs.render.com/blueprint-spec
+#
+# Este archivo define los servicios que Render creará automáticamente
+# al conectar el repositorio. Los valores reales de las variables de
+# entorno se configuran en el panel de Render, no aquí.
+
+databases:
+  - name: la-rifita-db
+    plan: free
+    databaseName: larifita
+    postgresMajorVersion: "16"
+
+kvStores:
+  - name: la-rifita-kv
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+
+services:
+  - type: web
+    name: la-rifita-api
+    runtime: docker
+    plan: free
+    repo: https://github.com/jpastucon/La-Rifita.git
+    dockerfilePath: infra/docker/Dockerfile.api
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: la-rifita-db
+          property: connectionString
+      - key: REDIS_URL
+        fromKVStore:
+          name: la-rifita-kv
+          property: connectionString
+      - key: PUBLIC_SITE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: TOTP_ENCRYPTION_KEY
+        generateValue: true
+      - key: DRAND_CHAIN_URL
+        value: https://api.drand.sh
+      - key: RUST_LOG
+        value: info
+
+  - type: worker
+    name: la-rifita-worker
+    runtime: docker
+    plan: free
+    repo: https://github.com/jpastucon/La-Rifita.git
+    dockerfilePath: infra/docker/Dockerfile.worker
+    dockerContext: .
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: la-rifita-db
+          property: connectionString
+      - key: REDIS_URL
+        fromKVStore:
+          name: la-rifita-kv
+          property: connectionString
+      - key: DRAND_CHAIN_URL
+        value: https://api.drand.sh
+      - key: RUST_LOG
+        value: info
+
+  - type: cron
+    name: la-rifita-cron-release
+    runtime: docker
+    plan: free
+    repo: https://github.com/jpastucon/La-Rifita.git
+    dockerfilePath: infra/docker/Dockerfile.worker
+    dockerContext: .
+    schedule: "*/5 * * * *"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: la-rifita-db
+          property: connectionString
+      - key: REDIS_URL
+        fromKVStore:
+          name: la-rifita-kv
+          property: connectionString
+      - key: CRON_TASK
+        value: release-expired-reservations

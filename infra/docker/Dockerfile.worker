@@ -1,0 +1,39 @@
+# Dockerfile multietapa para el worker de La Rifita
+
+# --- Etapa 1: dependencias ---
+FROM rust:1.83-slim-bookworm AS deps
+
+WORKDIR /app
+
+COPY Cargo.toml Cargo.lock ./
+COPY crates/api/Cargo.toml crates/api/Cargo.toml
+COPY crates/dominio/Cargo.toml crates/dominio/Cargo.toml
+COPY crates/sorteo/Cargo.toml crates/sorteo/Cargo.toml
+COPY crates/worker/Cargo.toml crates/worker/Cargo.toml
+
+RUN mkdir -p crates/api/src crates/dominio/src crates/sorteo/src crates/worker/src && \
+    echo "fn main() {}" > crates/worker/src/main.rs && \
+    touch crates/dominio/src/lib.rs crates/sorteo/src/lib.rs && \
+    echo "fn main() {}" > crates/api/src/main.rs
+
+RUN cargo build --release --bin worker 2>/dev/null || true
+
+# --- Etapa 2: compilación ---
+FROM deps AS build
+
+COPY crates/ crates/
+
+RUN touch crates/worker/src/main.rs crates/dominio/src/lib.rs crates/sorteo/src/lib.rs
+
+RUN cargo build --release --bin worker
+
+# --- Etapa 3: imagen final ---
+FROM debian:bookworm-slim AS runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=build /app/target/release/worker /usr/local/bin/worker
+
+CMD ["worker"]

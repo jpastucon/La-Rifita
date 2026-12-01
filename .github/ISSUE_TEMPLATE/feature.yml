@@ -1,0 +1,41 @@
+name: Solicitud de funcionalidad
+description: Propón una funcionalidad nueva o una mejora
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe la funcionalidad que propones. Si está relacionada con la propuesta, indica la sección.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción
+      description: Qué quieres que haga la plataforma y por qué
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta de solución
+      description: Cómo crees que debería funcionar (opcional)
+  - type: dropdown
+    id: component
+    attributes:
+      label: Componente
+      options:
+        - Portal web
+        - API
+        - Motor de sorteo
+        - Worker
+        - App Android
+        - Diseño / UX
+        - Documentación
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Capturas, enlaces a la propuesta u otra información

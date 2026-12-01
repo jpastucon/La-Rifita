@@ -1,0 +1,48 @@
+# Dockerfile multietapa para la API de La Rifita
+# Etapa 1: caché de dependencias
+# Etapa 2: compilación
+# Etapa 3: imagen final mínima
+
+# --- Etapa 1: dependencias ---
+FROM rust:1.83-slim-bookworm AS deps
+
+WORKDIR /app
+
+# Copiar solo los archivos de dependencias para aprovechar la caché
+COPY Cargo.toml Cargo.lock ./
+COPY crates/api/Cargo.toml crates/api/Cargo.toml
+COPY crates/dominio/Cargo.toml crates/dominio/Cargo.toml
+COPY crates/sorteo/Cargo.toml crates/sorteo/Cargo.toml
+COPY crates/worker/Cargo.toml crates/worker/Cargo.toml
+
+# Crear archivos lib.rs vacíos para que Cargo resuelva dependencias
+RUN mkdir -p crates/api/src crates/dominio/src crates/sorteo/src crates/worker/src && \
+    echo "fn main() {}" > crates/api/src/main.rs && \
+    touch crates/dominio/src/lib.rs crates/sorteo/src/lib.rs && \
+    echo "fn main() {}" > crates/worker/src/main.rs
+
+RUN cargo build --release --bin api 2>/dev/null || true
+
+# --- Etapa 2: compilación ---
+FROM deps AS build
+
+# Copiar el código fuente real
+COPY crates/ crates/
+
+# Forzar recompilación de los crates del proyecto
+RUN touch crates/api/src/main.rs crates/dominio/src/lib.rs crates/sorteo/src/lib.rs
+
+RUN cargo build --release --bin api
+
+# --- Etapa 3: imagen final ---
+FROM debian:bookworm-slim AS runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=build /app/target/release/api /usr/local/bin/api
+
+EXPOSE 3000
+
+CMD ["api"]
