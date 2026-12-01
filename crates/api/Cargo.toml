@@ -1,0 +1,12 @@
+[package]
+name = "la-rifita-api"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+tokio.workspace = true
+serde.workspace = true
+axum = "0.8"
+utoipa = { version = "5", features = ["axum_extras"] }
+dominio = { path = "../dominio" }
+sorteo = { path = "../sorteo" }

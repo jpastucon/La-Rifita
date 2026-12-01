@@ -1,7 +1,7 @@
 # Dockerfile multietapa para el worker de La Rifita
 
 # --- Etapa 1: dependencias ---
-FROM rust:1.83-slim-bookworm AS deps
+FROM rust:1.85-slim-bookworm AS deps
 
 WORKDIR /app
 
