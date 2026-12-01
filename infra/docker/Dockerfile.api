@@ -21,7 +21,7 @@ RUN mkdir -p crates/api/src crates/dominio/src crates/sorteo/src crates/worker/s
     touch crates/dominio/src/lib.rs crates/sorteo/src/lib.rs && \
     echo "fn main() {}" > crates/worker/src/main.rs
 
-RUN cargo build --release --bin api 2>/dev/null || true
+RUN cargo build --release --bin la-rifita-api 2>/dev/null || true
 
 # --- Etapa 2: compilación ---
 FROM deps AS build
@@ -32,7 +32,7 @@ COPY crates/ crates/
 # Forzar recompilación de los crates del proyecto
 RUN touch crates/api/src/main.rs crates/dominio/src/lib.rs crates/sorteo/src/lib.rs
 
-RUN cargo build --release --bin api
+RUN cargo build --release --bin la-rifita-api
 
 # --- Etapa 3: imagen final ---
 FROM debian:bookworm-slim AS runtime
@@ -41,8 +41,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=build /app/target/release/api /usr/local/bin/api
+COPY --from=build /app/target/release/la-rifita-api /usr/local/bin/la-rifita-api
 
 EXPOSE 3000
 
-CMD ["api"]
+CMD ["la-rifita-api"]
