@@ -16,7 +16,7 @@ fecha: 2026-12-01
 |---|---------|-------|------|--------|---------|-------|
 | 1 | Estructura del repositorio y archivos base | claude-code | humano | en-revision | (este PR) | 2026-12-01 |
 | 2 | Plan inicial con ADR e hitos | claude-code | humano | en-revision | `docs/01-arquitectura/plan-inicial.md` | 2026-12-01 |
-| 3 | ADR individuales (ADR-0001 a ADR-0007) | claude-code | humano | en-revision | `docs/01-arquitectura/adr/` | 2026-12-01 |
+| 3 | ADR individuales (ADR-0001 a ADR-0008) | claude-code | humano | en-revision | `docs/01-arquitectura/adr/` | 2026-12-01 |
 
 ## Entregas completadas
 

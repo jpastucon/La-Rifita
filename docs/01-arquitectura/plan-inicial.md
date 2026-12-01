@@ -26,6 +26,7 @@ Cada ADR se documenta en `docs/01-arquitectura/adr/` con el formato estándar.
 | ADR-0005 | Motor de sorteo: WASM y UniFFI | Una sola implementación en Rust; compilada a WASM para el verificador web y a Kotlin vía UniFFI para Android |
 | ADR-0006 | Sin custodia de fondos | La plataforma solo registra pagos directos al beneficiario. La billetera queda como módulo apagado por defecto |
 | ADR-0007 | Convenciones de código e idioma | Código en inglés, documentación en español de Chile, Conventional Commits en inglés |
+| ADR-0008 | Documentación de la API: OpenAPI + Swagger UI | Especificación generada desde código con utoipa, Swagger UI en `/docs`, validación de cambios incompatibles en CI |
 
 ## Hitos del MVP
 
