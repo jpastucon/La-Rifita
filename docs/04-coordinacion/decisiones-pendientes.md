@@ -9,7 +9,7 @@
 | autor         | agente-diseno |
 | para          | organizador-proyecto |
 | fecha         | 2026-12-01 |
-| relacionado   | docs/03-diseno/brief.md |
+| relacionado   | docs/03-diseno/brief.md, docs/03-diseno/marca/rutas-de-logo.md |
 
 ---
 
@@ -28,7 +28,7 @@
 **Fecha:** 2026-12-01
 
 ### DP-003 — Internacionalización
-**Contexto:** la primera versión es en español de Chile. El marco legal analizado es chileno.
+**Contexto:** la primera versión es en español de Chile. El marco legal es chileno.
 **Pregunta:** ¿se prevé adaptar a otros países o dialectos del español?
 **Impacto en diseño:** afecta la extensión del microcopy y si los tokens de texto deben prepararse para i18n.
 **Fecha:** 2026-12-01
@@ -37,6 +37,12 @@
 **Contexto:** la propuesta recomienda validar el análisis legal con un abogado antes del lanzamiento.
 **Pregunta:** ¿se ha iniciado ese proceso? Los textos de riesgo en la interfaz dependen de la validación.
 **Impacto en diseño:** el microcopy de avisos de riesgo (modalidades C y D) debe revisarse con el abogado.
+**Fecha:** 2026-12-01
+
+### DP-005 — Elección de ruta de logo
+**Contexto:** se presentaron tres rutas conceptuales (A: boleto de barrio, B: manos que se encuentran, C: sello verificable) con una recomendación por la Ruta A.
+**Pregunta:** ¿cuál ruta elegir? ¿Alguna combinación?
+**Impacto en diseño:** bloquea toda la identidad visual: logo final, íconos derivados, paleta definitiva, manual de marca y sistema de diseño.
 **Fecha:** 2026-12-01
 
 ---
