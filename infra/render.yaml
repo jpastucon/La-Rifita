@@ -11,12 +11,15 @@ databases:
     databaseName: larifita
     postgresMajorVersion: "16"
 
-kvStores:
-  - name: la-rifita-kv
+services:
+  - type: keyvalue
+    name: la-rifita-kv
     plan: free
     maxmemoryPolicy: allkeys-lru
+    ipAllowList:
+      - source: 0.0.0.0/0
+        description: allow all
 
-services:
   - type: web
     name: la-rifita-api
     runtime: docker
@@ -31,7 +34,8 @@ services:
           name: la-rifita-db
           property: connectionString
       - key: REDIS_URL
-        fromKVStore:
+        fromService:
+          type: keyvalue
           name: la-rifita-kv
           property: connectionString
       - key: PUBLIC_SITE_URL
@@ -64,7 +68,8 @@ services:
           name: la-rifita-db
           property: connectionString
       - key: REDIS_URL
-        fromKVStore:
+        fromService:
+          type: keyvalue
           name: la-rifita-kv
           property: connectionString
       - key: DRAND_CHAIN_URL
@@ -86,7 +91,8 @@ services:
           name: la-rifita-db
           property: connectionString
       - key: REDIS_URL
-        fromKVStore:
+        fromService:
+          type: keyvalue
           name: la-rifita-kv
           property: connectionString
       - key: CRON_TASK
