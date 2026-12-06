@@ -1,4 +1,4 @@
-use axum::{Json, Router, routing::get};
+use axum::{routing::get, Json, Router};
 use std::env;
 use tokio::net::TcpListener;
 use tower_http::cors::{Any, CorsLayer};
